@@ -1,0 +1,3 @@
+android/build/*
+!android/build/simple-sticker-maker.apk
+*.jks

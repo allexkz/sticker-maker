@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e7490">
+  <title>Sticker Maker</title>
+  <link rel="icon" href="docs/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <button id="btn-back" class="ghost back" hidden aria-label="Voltar">‹ Voltar</button>
+    <h1 id="top-title">Sticker Maker</h1>
+    <button id="btn-change" class="ghost" hidden>Trocar imagem</button>
+  </header>
+
+  <input id="file" type="file" accept="image/*" hidden>
+
+  <main>
+    <!-- app: lista de pacotes -->
+    <section id="screen-packs" class="screen" hidden>
+      <button id="btn-new-pack" class="primary">＋ Novo pacote</button>
+      <p id="packs-empty" class="muted">Nenhum pacote criado. Crie um pacote, adicione pelo menos 3 figurinhas e envie para o WhatsApp.</p>
+      <ul id="pack-list" class="pack-list"></ul>
+    </section>
+
+    <!-- app: um pacote -->
+    <section id="screen-pack" class="screen" hidden>
+      <div class="fields">
+        <label>Título <small>(opcional · nome do pacote no WhatsApp)</small>
+          <input id="pack-name" type="text" maxlength="128" autocomplete="off" placeholder="Em branco = sem título no WhatsApp">
+        </label>
+        <label>Autor <small>(opcional)</small>
+          <input id="pack-publisher" type="text" maxlength="128" autocomplete="off" placeholder="Em branco = sem autor no WhatsApp">
+        </label>
+      </div>
+      <div id="sticker-grid" class="grid">
+        <button id="btn-add-sticker" class="tile add" aria-label="Nova figurinha"><span>＋</span>Nova figurinha</button>
+      </div>
+      <p id="pack-status" class="status" aria-live="polite"></p>
+      <button id="btn-add-wa" class="primary">Adicionar ao WhatsApp</button>
+      <button id="btn-del-pack" class="ghost danger">Apagar pacote</button>
+    </section>
+
+    <!-- web: escolher imagem -->
+    <section id="screen-pick" class="screen" hidden>
+      <label class="drop" id="drop" for="file">
+        <span class="drop-icon" aria-hidden="true">＋</span>
+        <strong>Escolher imagem</strong>
+        <small>Toque para abrir a galeria. No computador, também é possível arrastar a imagem ou colar (Ctrl+V).</small>
+      </label>
+    </section>
+
+    <!-- enquadrar -->
+    <section id="screen-edit" class="screen" hidden>
+      <div class="stage-wrap">
+        <canvas id="stage" aria-label="Área de enquadramento: arraste para mover, pinça para zoom"></canvas>
+      </div>
+      <p class="hint">Arraste para mover · pinça com dois dedos para aumentar ou diminuir</p>
+
+      <div class="row">
+        <span class="zoom-label" aria-hidden="true">−</span>
+        <input id="zoom" type="range" min="0" max="1000" step="1" aria-label="Zoom">
+        <span class="zoom-label" aria-hidden="true">＋</span>
+      </div>
+
+      <div class="tools">
+        <button data-fit="contain">Caber</button>
+        <button data-fit="cover">Preencher</button>
+        <button data-fit="center">Centralizar</button>
+        <button id="btn-crop">Recortar</button>
+      </div>
+
+      <div class="fields" id="emoji-field" hidden>
+        <label>Emojis <small>(1 a 3, usados na busca de figurinhas do WhatsApp)</small>
+          <input id="sticker-emojis" type="text" value="😀" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="export">
+        <div class="preview"><img id="preview" alt="Prévia da figurinha"></div>
+        <div class="export-side">
+          <p id="status" class="status" aria-live="polite">—</p>
+          <button id="btn-save" class="primary" hidden>Salvar no pacote</button>
+          <button id="btn-download" class="primary outline">Baixar .webp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- recortar -->
+    <section id="screen-crop" class="screen" hidden>
+      <div class="crop-wrap">
+        <canvas id="crop-canvas" aria-label="Recorte: arraste os cantos"></canvas>
+      </div>
+      <label class="check"><input id="crop-square" type="checkbox"> Recorte quadrado</label>
+      <div class="tools">
+        <button id="crop-reset" class="ghost">Imagem inteira</button>
+        <button id="crop-cancel" class="ghost">Cancelar</button>
+        <button id="crop-apply" class="primary">Aplicar</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
